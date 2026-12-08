@@ -110,8 +110,11 @@ export function setupHomeContact(element) {
                   <input type="tel" id="phone" name="phone" style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;">
                 </div>
                 
-                <!-- Hidden compiled message -->
+                <!-- Hidden compiled message & honeypot -->
                 <textarea id="message" name="message" style="display: none;"></textarea>
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                  <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 
                 <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
                     <button type="button" class="btn-back" data-target="4" style="background: none; border: none; color: #64748b; font-weight: bold; cursor: pointer; text-decoration: underline;">← Terug</button>
@@ -276,6 +279,7 @@ export function setupHomeContact(element) {
       
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
+      data.address = selections.location || '';
       
       submitBtn.textContent = 'Verzenden...';
       submitBtn.disabled = true;

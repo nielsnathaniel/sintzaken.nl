@@ -9,11 +9,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $data = $_POST;
     }
     
-    $name = isset($data['name']) ? strip_tags(trim($data['name'])) : '';
-    $email = isset($data['email']) ? filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL) : '';
+    $name = isset($data['name']) ? str_replace(["\r", "\n"], ' ', strip_tags(trim($data['name']))) : '';
+    $email = isset($data['email']) ? str_replace(["\r", "\n"], '', filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL)) : '';
     $message = isset($data['message']) ? strip_tags(trim($data['message'])) : '';
     $phone = isset($data['phone']) ? strip_tags(trim($data['phone'])) : 'Niet opgegeven';
-    $subject_form = isset($data['subject']) ? strip_tags(trim($data['subject'])) : 'Algemene Vraag';
+    $company = isset($data['company']) ? strip_tags(trim($data['company'])) : '';
+    $address = isset($data['address']) ? strip_tags(trim($data['address'])) : '';
+    $subject_form = isset($data['subject']) ? str_replace(["\r", "\n"], ' ', strip_tags(trim($data['subject']))) : 'Algemene Vraag';
+
+    // Honeypot tegen spambots: stille succesreactie zonder verwerking
+    if (!empty($data['website'])) {
+        http_response_code(200);
+        echo json_encode(["status" => "success", "message" => "Uw bericht is succesvol verzonden."]);
+        exit;
+    }
 
     // Validate inputs
     if (empty($name) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -41,8 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':name' => $name,
                 ':email' => $email,
                 ':phone' => ($phone === 'Niet opgegeven' ? '' : $phone),
-                ':company' => '',
-                ':address' => ''
+                ':company' => $company,
+                ':address' => $address
             ]);
         }
     } catch (Exception $e) {

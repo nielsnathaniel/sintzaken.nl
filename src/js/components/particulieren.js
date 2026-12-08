@@ -78,6 +78,9 @@ export async function setupParticulieren(element) {
                 <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--color-navy);">Voorkeursdatum & Bijzonderheden</label>
                 <textarea id="message" name="message" rows="4" style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-body); resize: vertical;" placeholder="Bijv. 3 of 4 december, evt. bijzonderheden over de locatie of de kinderen..."></textarea>
               </div>
+              <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </div>
               
               <button type="submit" id="part-submit-btn" class="btn btn-primary" style="align-self: center; font-size: 1.1rem; padding: 1rem 3rem; margin-top: 1rem; width: 100%;">
                 Vraag Tijdslot Aan
@@ -130,6 +133,8 @@ export async function setupParticulieren(element) {
           name: fd.name,
           email: fd.email,
           phone: fd.phone,
+          address: fd.address || '',
+          website: fd.website || '',
           subject: fd.subject || 'Aanvraag Premium Huisbezoek',
           message: compiled
         })

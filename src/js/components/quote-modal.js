@@ -48,6 +48,7 @@ export function initQuoteModal() {
           <div class="quote-field"><label for="q-kids">Aantal kinderen / gasten</label><input id="q-kids" name="kids" type="text" placeholder="Bijv. 40"></div>
         </div>
         <div class="quote-field"><label for="q-msg">Opmerkingen of wensen</label><textarea id="q-msg" name="remarks" rows="3"></textarea></div>
+        <div style="position: absolute; left: -9999px;" aria-hidden="true"><label for="q-website">Website</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <button type="submit" id="quote-submit" class="btn btn-contact" style="width: 100%;">Verstuur aanvraag</button>
         <div id="quote-status" class="quote-status" role="status"></div>
       </form>
@@ -137,6 +138,9 @@ export function initQuoteModal() {
           name: fd.name,
           email: fd.email,
           phone: fd.phone,
+          company: fd.company || '',
+          address: fd.location || '',
+          website: fd.website || '',
           subject: 'Offerte-aanvraag',
           message: lines.join('\n')
         })
