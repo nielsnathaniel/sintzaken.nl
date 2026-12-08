@@ -93,6 +93,7 @@ export function setupHomeContact(element) {
           <!-- Step 5 -->
           <div class="config-step" id="step-5" style="display: none;">
             <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--color-navy);">5. Hoe kunnen we je bereiken?</h3>
+            <div id="advice-box" class="advice-box" style="display: none;"></div>
             <p style="color: var(--color-text-light); margin-bottom: 0.6rem;">Je aanvraag staat klaar in het Grote Boek. Waar mogen we het voorstel naartoe sturen?</p>
             <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 2rem;">Liever direct bellen? Wij zijn bereikbaar via <a href="tel:0858881101" style="color: var(--color-details); font-weight: 700; text-decoration: none;">085-8881101</a>.</p>
             <form id="contactForm" style="text-align: left; max-width: 500px; margin: 0 auto;">
@@ -114,7 +115,7 @@ export function setupHomeContact(element) {
                 
                 <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
                     <button type="button" class="btn-back" data-target="4" style="background: none; border: none; color: #64748b; font-weight: bold; cursor: pointer; text-decoration: underline;">← Terug</button>
-                    <button type="submit" id="submitBtn" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem; border: none; cursor: pointer; background-color: var(--color-details);">🚀 Naar het Grote Boek</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem; border: none; cursor: pointer; background-color: var(--color-details); color: #fff;">🚀 Naar het Grote Boek</button>
                 </div>
                 <div id="formStatus" style="margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none; text-align: center;"></div>
             </form>
@@ -194,10 +195,46 @@ export function setupHomeContact(element) {
               msg += `Datum: ${selections.date || 'Niet ingevuld'}\n`;
               msg += `Locatie: ${selections.location || 'Niet ingevuld'}\n`;
               document.getElementById('message').value = msg;
+              buildAdvice();
           }
           goToStep(target);
       });
   });
+
+  // Form Submission
+  function buildAdvice() {
+      const has = (s) => selections.interests.some((i) => i.startsWith(s));
+      const big = ['100 tot 250', 'Meer dan 250'].includes(selections.size);
+      let title, text, href, linkText;
+      if (selections.type === 'Privé / Huisbezoek') {
+          title = 'Een persoonlijk huisbezoek';
+          text = 'Sinterklaas komt bij jullie thuis voor een intiem en onvergetelijk moment met het hele gezin.';
+          href = '/particulieren.html'; linkText = 'Bekijk het huisbezoek';
+      } else if (has('Sinterklaasshow')) {
+          title = 'De Magische Koffer Show';
+          text = big
+              ? 'Voor een grote groep is een complete show ideaal: interactief, vol liedjes en met Sinterklaas als hoogtepunt. Uit te breiden met Pieten acts en extra\'s.'
+              : 'Een interactieve show van 30, 45 of 60 minuten waarbij de kinderen meehelpen tot Sinterklaas verschijnt. Uit te breiden met Pieten acts.';
+          href = '/shows.html'; linkText = 'Bekijk de shows';
+      } else if (has('Meet & Greet') || selections.type === 'Winkelcentrum') {
+          title = 'Een Meet & Greet';
+          text = 'Sinterklaas ontmoet bezoekers rondlopend: handjes schudden, foto\'s maken en een magische sfeer op uw locatie.';
+          href = '/meet-en-greets.html'; linkText = 'Bekijk de meet & greets';
+      } else if (selections.type === 'Bedrijfsfeest') {
+          title = 'Een Sinterklaasbezoek voor uw bedrijf';
+          text = 'Een warme, gezellige middag voor collega\'s en hun families, volledig verzorgd door ons.';
+          href = '/bedrijven.html'; linkText = 'Bekijk de mogelijkheden voor bedrijven';
+      } else {
+          title = 'Een klassiek Sinterklaasbezoek';
+          text = 'Een warm bezoek zonder grote show, precies zoals u het wilt. Wij denken graag met u mee.';
+          href = '/mogelijkheden.html'; linkText = 'Bekijk alle mogelijkheden';
+      }
+      const box = document.getElementById('advice-box');
+      if (box) {
+          box.innerHTML = `<h4>Ons advies: ${title}</h4><p>${text}</p><a href="${href}">${linkText} &rarr;</a>`;
+          box.style.display = 'block';
+      }
+  }
 
   // Form Submission
   function throwPepernoten() {

@@ -1,4 +1,7 @@
+import { reviewBadge } from './review-badge.js';
+
 export function setupSocialProof(element) {
+  const badge = reviewBadge();
   element.innerHTML = `
     <section id="social-proof" class="section section-light" style="background-color: var(--color-background); border-top: 1px solid rgba(0,0,0,0.05);">
       <div class="container text-center">
@@ -39,6 +42,7 @@ export function setupSocialProof(element) {
 
         <div>
           <h3 class="text-red" style="font-size: 1.8rem; margin-bottom: 2rem;">Wat Onze Klanten Zeggen</h3>
+          ${badge ? `<div style="margin-bottom: 2rem;">${badge}</div>` : ''}
           
           <div class="testimonial-grid">
             <div class="testimonial-card" style="text-align: left;">

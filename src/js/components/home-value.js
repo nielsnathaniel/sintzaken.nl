@@ -1,28 +1,17 @@
+import { SITE } from '../data/site-config.js';
+import { reviewBadge } from './review-badge.js';
+
 export function setupHomeValue(element) {
+  const badge = reviewBadge();
   element.innerHTML = `
     <section id="home-value" class="usp-bar">
       <div class="container usp-container">
-        
+        ${SITE.usps.map((u) => `
         <div class="usp-item">
           <div class="usp-icon">✦</div>
-          <span>Tv-waardige Kostuums</span>
-        </div>
-        
-        <div class="usp-item">
-          <div class="usp-icon">✦</div>
-          <span>Professionele Acteurs</span>
-        </div>
-        
-        <div class="usp-item">
-          <div class="usp-icon">✦</div>
-          <span>100% Ontzorging</span>
-        </div>
-        
-        <div class="usp-item">
-          <div class="usp-icon">✦</div>
-          <span>Jarenlange Ervaring</span>
-        </div>
-
+          <span>${u}</span>
+        </div>`).join('')}
+        ${badge}
       </div>
       
       <div class="container" style="margin-top: 3rem; text-align: center;">

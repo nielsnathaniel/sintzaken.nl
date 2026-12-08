@@ -19,10 +19,15 @@ import { setupSchminkPiet } from './components/schmink-piet.js';
 import { setupKnutselPiet } from './components/knutsel-piet.js';
 import { setupCircusPieten } from './components/circus-pieten.js';
 import { initNavigation } from './components/navigation.js';
+import { setupHomeOffer } from './components/home-offer.js';
+import { setupContactPage } from './components/contact-page.js';
+import { setupRegion } from './components/region.js';
+import { initQuoteModal } from './components/quote-modal.js';
 import { initChatbot } from './components/chatbot.js';
 
 // Initialize UI components
 initNavigation();
+initQuoteModal();
 initChatbot();
 
 // Initialize simple pageview tracker
@@ -40,6 +45,9 @@ const homeValueSection = document.querySelector('#home-value-section');
 const homeServicesSection = document.querySelector('#home-services-section');
 const socialProofSection = document.querySelector('#social-proof-section');
 const homeContactSection = document.querySelector('#home-contact-section');
+const homeOfferSection = document.querySelector('#home-offer-section');
+const contactPageSection = document.querySelector('#contact-page-section');
+const regionSection = document.querySelector('#region-section');
 
 const winkelcentraSection = document.querySelector('#meet-en-greets-section');
 const bedrijvenSection = document.querySelector('#bedrijven-section');
@@ -59,6 +67,9 @@ const knutselPietSection = document.querySelector('#knutsel-piet-section');
 if (heroSection) setupHero(heroSection);
 if (homeValueSection) setupHomeValue(homeValueSection);
 if (homeServicesSection) setupHomeServices(homeServicesSection);
+if (homeOfferSection) setupHomeOffer(homeOfferSection);
+if (contactPageSection) setupContactPage(contactPageSection);
+if (regionSection) setupRegion(regionSection);
 if (socialProofSection) setupSocialProof(socialProofSection);
 if (homeContactSection) setupHomeContact(homeContactSection);
 

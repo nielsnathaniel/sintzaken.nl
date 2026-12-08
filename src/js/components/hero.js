@@ -49,6 +49,9 @@ export async function setupHero(element) {
           </a>
           <a href="/mogelijkheden.html" class="btn btn-outline" style="font-size: 1.2rem; padding: 1.2rem 3rem; background-color: rgba(255,255,255,0.1); color: var(--color-surface); border-color: var(--color-surface); backdrop-filter: blur(5px);">Wat we allemaal doen</a>
         </div>
+        <p style="margin-top: 1.75rem; color: #f0f0f0; font-size: 1.05rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">
+          Direct een offerte? <a href="#" data-open-quote style="color: var(--color-gold); font-weight: 600; text-decoration: underline;">Vraag hem hier aan</a> of bel <a href="tel:0858881101" style="color: var(--color-gold); font-weight: 600;">085-8881101</a>
+        </p>
       </div>
       
       <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
