@@ -59,5 +59,10 @@ export async function setupHero(element) {
         <img src="/images/hero_nieuwBreed.jpeg" alt="Vriendelijke Sinterklaas - Sint Zaken" style="width: 100%; height: 100%; object-fit: cover; object-position: center right;" onerror="this.style.display='none'">
       </div>
     </section>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        ${[0, 1].map(() => `<span>Sinterklaasshows<b class="sep">✦</b>Meet &amp; Greets<b class="sep">✦</b>Bedrijfsfeesten<b class="sep">✦</b>Huisbezoek<b class="sep">✦</b>Pieten acts<b class="sep">✦</b>100% ontzorging<b class="sep">✦</b></span>`).join('')}
+      </div>
+    </div>
   `;
 }

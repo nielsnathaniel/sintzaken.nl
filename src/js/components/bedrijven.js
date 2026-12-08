@@ -46,7 +46,7 @@ export async function setupBedrijven(element) {
       <!--  Activiteiten Bedrijven -->
       <div class="container" style="margin-top: 5rem;">
         <h3 class="text-gold text-center" style="font-size: 2.2rem; margin-bottom: 2.5rem;">Magische Extra's voor de Kinderen</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md);">
+        <div class="grid-2x2">
           
           <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 8px; border-left: 3px solid var(--color-accent);">
             <h4 class="text-gold" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Sint's Knutselcorner</h4>

@@ -1,11 +1,11 @@
 // import '../css/style.css'; // Commented out to allow native ES modules, handled via <link> natively
 import { setupHero } from './components/hero.js';
 import { setupHomeValue } from './components/home-value.js';
-import { setupHomeServices } from './components/home-services.js?v=3';
+import { setupHomeServices } from './components/home-services.js';
 import { setupSocialProof } from './components/home-social-proof.js';
 import { setupHomeContact } from './components/home-contact.js';
 import { setupMeetEnGreets } from './components/meet-en-greets.js';
-import { setupBedrijven } from './components/bedrijven.js?v=3';
+import { setupBedrijven } from './components/bedrijven.js';
 import { setupParticulieren } from './components/particulieren.js';
 import { setupOverOns } from './components/over-ons.js';
 import { setupShows } from './components/shows.js';

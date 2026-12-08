@@ -1,38 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
 /* ==========================================================================
    Design System variables
+   Stijl: donker theatraal, rood + goud op crème (Outfit + DM Sans)
    ========================================================================== */
 :root {
   /* Colors */
-  --color-primary: #8A1538;
-  /* Deep Red / Burgundy */
-  --color-primary-light: #A71D45;
+  --color-primary: #a91b29;
+  /* Sinterklaas rood */
+  --color-primary-light: #c3182b;
+  --color-primary-dark: #7e1320;
 
-  --color-accent: #d4af37;
-  /* Warm Gold */
-  --color-accent-hover: #c5a028;
+  --color-accent: #f2c341;
+  /* Feestelijk goud */
+  --color-accent-hover: #ffdc65;
 
-  --color-details: #2C3E50;
-  /* Dark contrast for text if needed */
+  --color-details: #1b1211;
+  /* Donkere contrastkleur */
+  --color-black: #110d0c;
+  --color-dark: #161111;
+  --color-dark-2: #1a1010;
 
   /* Aliassen: deze namen worden in de componenten gebruikt maar waren niet gedefinieerd */
   --color-gold: var(--color-accent);
   --color-navy: var(--color-details);
   --color-red: var(--color-primary);
 
-  --color-background: #ffffff;
-  /* Modern clean white space */
-  --color-surface: #f9f9f9;
-  /* Off-white for cards */
+  --color-background: #fffaf0;
+  /* Warm wit */
+  --color-surface: #fff5df;
+  /* Crème */
 
-  --color-text: #333333;
-  --color-text-light: #666666;
-  --color-text-inverse: #ffffff;
+  --color-text: #2a1d19;
+  --color-text-light: #51433b;
+  --color-text-inverse: #fffaf0;
 
   /* Typography */
-  --font-heading: 'Playfair Display', serif;
-  /* Characteristic classic serif */
-  --font-body: 'Inter', sans-serif;
-  /* Sleek sans-serif */
+  --font-heading: 'Outfit', Arial, sans-serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
 
   /* Transitions & Animation */
   --transition-fast: 0.2s ease;
@@ -40,12 +45,12 @@
   --transition-slow: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1260px;
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
-  --spacing-xl: 6rem;
+  --spacing-xl: 7rem;
 }
 
 /* ==========================================================================
@@ -834,12 +839,14 @@ img {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(20, 0, 10, 0.65);
+  background: rgba(17, 13, 12, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: none;
   align-items: flex-start;
   justify-content: center;
   overflow-y: auto;
-  padding: 2rem 1rem;
+  padding: 3rem 1rem;
 }
 .quote-overlay.open { display: flex; }
 .quote-dialog {
@@ -882,15 +889,20 @@ img {
 .quote-field select:focus,
 .quote-field textarea:focus { outline: 2px solid var(--color-accent); border-color: var(--color-accent); }
 .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.quote-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; }
+.quote-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.6rem; }
 .quote-type {
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.8rem 0.5rem;
+  border: 2px solid #e6d6bc;
+  border-radius: 4px;
+  padding: 0.75rem 0.5rem;
   text-align: center;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
 }
 .quote-type input { position: absolute; opacity: 0; pointer-events: none; }
 .quote-type.selected { border-color: var(--color-accent); background: rgba(212, 175, 55, 0.12); color: var(--color-primary); }
@@ -942,6 +954,301 @@ img {
 
 @media screen and (max-width: 600px) {
   .quote-row { grid-template-columns: 1fr; }
+  .quote-types { grid-template-columns: repeat(2, 1fr); }
   .quote-dialog { padding: 1.5rem 1.25rem; }
-  .floating-quote { left: 0.75rem; bottom: 0.75rem; padding: 0.8rem 1.4rem; }
+  .floating-quote { left: 0.75rem; bottom: 0.75rem; padding: 11px 15px !important; font-size: 11px !important; }
+  #configurator-container { padding: 2.25rem 1.25rem !important; }
+}
+
+
+/* ==========================================================================
+   THEMA: donker theatraal, rood + goud op crème
+   (staat bewust onderaan zodat het eerdere regels overschrijft)
+   ========================================================================== */
+button { font-family: inherit; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+h1, h2 { font-weight: 900; letter-spacing: -0.05em; }
+
+/* ---- Navigatie ---- */
+.navbar {
+  background: rgba(17, 13, 12, 0.96);
+  padding: 1.35rem 0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--color-accent) 0 48px, var(--color-primary) 48px 72px);
+}
+.navbar.scrolled { padding: 0.95rem 0; box-shadow: 0 6px 26px rgba(0, 0, 0, 0.45); }
+.logo, .nav-logo a {
+  color: var(--color-accent);
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.nav-links a:not(.btn) {
+  color: #fffaf0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav-links a:not(.btn):hover { color: var(--color-accent); }
+.nav-phone-link { color: var(--color-accent) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.95rem !important; }
+.nav-phone-link:hover { color: var(--color-accent-hover) !important; }
+.btn-contact {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #181008;
+  box-shadow: none;
+}
+.btn-contact:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #181008;
+  box-shadow: none;
+}
+
+/* ---- Knoppen ---- */
+.btn {
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 17px 24px;
+  border: 2px solid transparent;
+}
+.btn-sm { padding: 14px 20px; }
+.btn-primary { background-color: var(--color-accent); border-color: var(--color-accent); color: #181008; }
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #181008;
+  transform: translateY(-3px);
+  box-shadow: none;
+}
+.btn-outline { background-color: transparent; border: 2px solid rgba(17, 13, 12, 0.3); color: var(--color-details); }
+.btn-outline:hover { background-color: var(--color-accent); border-color: var(--color-accent); color: #181008; }
+.section-dark .btn-outline, .hero-section .btn-outline, .region-hero .btn-outline {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.btn-secondary { border-radius: 4px; }
+
+/* ---- Secties ---- */
+.section-dark { background-color: var(--color-dark-2) !important; color: var(--color-text-inverse); }
+.section-dark h1, .section-dark h2, .section-dark h3 { color: var(--color-accent); }
+.section-surface .text-gold, .section-light .text-gold { color: var(--color-primary); }
+a[href^="tel:"] { white-space: nowrap; }
+.nav-spacer { height: 97px; }
+.grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+@media screen and (max-width: 700px) { .grid-2x2 { grid-template-columns: 1fr; } }
+.legal-main { flex: 1; padding: calc(var(--spacing-lg) + 97px) 0 var(--spacing-lg); background-color: var(--color-surface); }
+.legal-card {
+  max-width: 800px;
+  background: var(--color-background);
+  padding: 3rem;
+  border-radius: 4px;
+  border: 1px solid rgba(17, 13, 12, 0.1);
+  border-top: 4px solid var(--color-primary);
+}
+.logos-wrapper::before, .logos-wrapper::after { width: 60px; }
+.logo-item { color: var(--color-details); opacity: 0.74; }
+.testimonial-card::before { color: var(--color-primary); opacity: 0.16; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+}
+.eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+#home-services h2, #home-offer h2, #social-proof h2 { font-size: clamp(34px, 4.6vw, 62px) !important; }
+
+/* ---- Hero ---- */
+#hero-section .hero-section {
+  margin-top: 0 !important;
+  padding-top: 84px;
+  background: radial-gradient(ellipse at 74% 46%, #75200f 0%, #300c10 34%, #110d0c 71%) !important;
+}
+.hero-section h1 {
+  font-weight: 900 !important;
+  letter-spacing: -0.06em !important;
+  line-height: 0.98 !important;
+  font-size: clamp(46px, 6.4vw, 96px) !important;
+}
+.hero-section .btn {
+  font-size: 13px !important;
+  letter-spacing: 0.04em !important;
+  padding: 17px 24px !important;
+  box-shadow: none !important;
+}
+
+/* ---- Ticker ---- */
+.ticker {
+  background: var(--color-accent);
+  color: #20110b;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 17px 0;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ticker-track { display: inline-block; animation: tickerMove 32s linear infinite; }
+.ticker-track .sep { color: var(--color-primary); padding: 0 28px; }
+@keyframes tickerMove { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track, .logos-track { animation: none; } }
+
+/* ---- USP-balk ---- */
+.usp-bar {
+  background: var(--color-dark);
+  border-bottom: 1px solid rgba(225, 187, 103, 0.25);
+  padding: 2.2rem 0 4rem;
+}
+.usp-item { color: #fffaf0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.usp-icon { color: var(--color-accent); }
+
+/* ---- Dienst-kaarten ---- */
+.service-card {
+  background: linear-gradient(150deg, #7f1723 0%, #50111b 56%, #241013 100%);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 0;
+  box-shadow: none;
+}
+.service-card:nth-child(2) { background: linear-gradient(145deg, #271c17 0%, #58351a 52%, #261315 100%); }
+.service-card:hover { transform: translateY(-4px); border-color: rgba(242, 195, 65, 0.6); box-shadow: none; }
+.service-img { height: 220px; }
+.service-content h3 { color: #fffaf0; font-size: 1.6rem; letter-spacing: -0.04em; }
+.service-content p { color: #fff1e5; opacity: 0.88; font-size: 0.95rem; }
+.service-link { color: var(--color-accent); font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.service-link:hover { color: var(--color-accent-hover); }
+
+/* ---- Aanbod-kaarten ---- */
+.offer-tab {
+  border-radius: 4px;
+  border-color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.offer-card {
+  background: linear-gradient(150deg, #7f1723 0%, #50111b 56%, #241013 100%);
+  color: #fffaf0;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 0;
+  box-shadow: none;
+}
+.offer-card:nth-child(3n + 2) { background: linear-gradient(145deg, #271c17 0%, #58351a 52%, #261315 100%); }
+.offer-card:hover { border-color: rgba(242, 195, 65, 0.6); }
+.offer-card-img { background-color: rgba(0, 0, 0, 0.25); }
+.offer-card-body h3 { color: #fffaf0; letter-spacing: -0.04em; }
+.offer-card-body p { color: #fff1e5; opacity: 0.88; }
+.offer-badge {
+  background: transparent;
+  color: #fff8d9;
+  border-radius: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+.offer-price { color: var(--color-accent); }
+.offer-card .btn-secondary { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+.offer-card .btn-secondary:hover { background: var(--color-accent); border-color: var(--color-accent); color: #181008; }
+
+/* ---- Reviews ---- */
+.testimonial-card {
+  background-color: var(--color-surface);
+  border-radius: 0;
+  border-top: 3px solid var(--color-primary);
+  box-shadow: none;
+}
+.testimonial-author { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; font-weight: 800; }
+.review-badge { border-radius: 4px; }
+
+/* ---- Contact / configurator / modal ---- */
+#configurator-container {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(17, 13, 12, 0.14) !important;
+  border-top: 5px solid var(--color-primary) !important;
+}
+#contact input, #contact .config-opt { border-radius: 4px !important; font-family: var(--font-body); }
+.config-opt {
+  font-weight: 600;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.config-step-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+@media screen and (max-width: 520px) { .config-step-grid { grid-template-columns: 1fr; } }
+.advice-box { border-radius: 0; border-left: 4px solid var(--color-accent); }
+.contact-card {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid rgba(17, 13, 12, 0.12);
+  border-top: 4px solid var(--color-accent);
+}
+.quote-dialog { border-radius: 4px; }
+.quote-type, .quote-field input, .quote-field select, .quote-field textarea { border-radius: 4px; }
+.region-hero { background: radial-gradient(ellipse at 74% 46%, #75200f 0%, #300c10 40%, #110d0c 80%); }
+
+/* ---- Footer ---- */
+.main-footer { background-color: #090706 !important; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.footer-regions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  max-width: 960px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.footer-regions a { color: #b5a49d; text-decoration: none; }
+.footer-regions a:hover { color: var(--color-accent); text-decoration: underline; }
+
+/* ---- Mobiel ---- */
+@media screen and (max-width: 900px) {
+  .navbar { padding: 0.65rem 0; }
+  .navbar.scrolled { padding: 0.5rem 0; }
+  .nav-links {
+    background-color: #190d0d;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nav-menu li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .nav-links a:not(.btn) { font-size: 14px; }
+  .mobile-menu-btn { color: var(--color-accent); }
+  .mobile-phone-btn {
+    background-color: rgba(242, 195, 65, 0.12);
+    color: var(--color-accent);
+    border: 1px solid rgba(242, 195, 65, 0.35);
+  }
+  .btn-sm { padding: 12px 18px; }
+  .nav-spacer { height: 66px; }
+  .legal-main { padding: calc(var(--spacing-md) + 66px) 0 var(--spacing-md); }
+  .legal-card { padding: 1.75rem 1.25rem; }
+  .main-footer { padding-bottom: 5.5rem !important; }
+  #hero-section .hero-section { padding-top: 84px; padding-bottom: 5rem; min-height: auto !important; }
 }

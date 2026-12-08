@@ -7,7 +7,7 @@ export function setupHomeContact(element) {
           <h2 class="text-navy" style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 700;">Stel je Sinterklaasfeest samen 🎁</h2>
           <p style="color: var(--color-text-light); font-size: 1.1rem; margin-bottom: 1.5rem;">Beantwoord een paar korte vragen, dan kijken wij (en ChatG-Piet) direct met je mee.</p>
           
-          <div style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(138, 21, 56, 0.06); padding: 0.6rem 1.4rem; border-radius: 30px; margin-bottom: 2.5rem; font-size: 0.95rem; color: var(--color-navy); border: 1px solid rgba(138, 21, 56, 0.12);">
+          <div style="display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.6rem; background: rgba(138, 21, 56, 0.06); padding: 0.65rem 1.25rem; border-radius: 30px; margin-bottom: 2.5rem; font-size: 0.95rem; color: var(--color-navy); border: 1px solid rgba(138, 21, 56, 0.12);">
             <span>Liever direct telefonisch overleg?</span>
             <a href="tel:0858881101" style="color: var(--color-details); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">📞 085-8881101</a>
           </div>
@@ -15,16 +15,16 @@ export function setupHomeContact(element) {
           <!-- Progress Bar -->
           <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem;" id="config-progress">
              <div class="step-dot active" style="width: 12px; height: 12px; border-radius: 50%; background: var(--color-details);"></div>
-             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0;"></div>
-             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0;"></div>
-             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0;"></div>
-             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0;"></div>
+             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e6d6bc;"></div>
+             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e6d6bc;"></div>
+             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e6d6bc;"></div>
+             <div class="step-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #e6d6bc;"></div>
           </div>
 
           <!-- Step 1 -->
           <div class="config-step" id="step-1" style="display: block;">
             <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--color-navy);">1. Wat gaan we organiseren?</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem;">
+            <div class="config-step-grid">
                 <button class="config-opt btn-outline" data-key="type" data-val="Bedrijfsfeest" style="padding: 1rem; font-size: 1rem; border-radius: 8px;">🏢 Bedrijfsfeest</button>
                 <button class="config-opt btn-outline" data-key="type" data-val="Winkelcentrum" style="padding: 1rem; font-size: 1rem; border-radius: 8px;">🛍️ Winkelcentrum</button>
                 <button class="config-opt btn-outline" data-key="type" data-val="School / Vereniging" style="padding: 1rem; font-size: 1rem; border-radius: 8px;">🏫 School / Club</button>
@@ -150,7 +150,7 @@ export function setupHomeContact(element) {
   function goToStep(stepNum) {
       steps.forEach((s, i) => {
           s.style.display = (i + 1 === stepNum) ? 'block' : 'none';
-          dots[i].style.background = (i + 1 <= stepNum) ? 'var(--color-details)' : '#e2e8f0';
+          dots[i].style.background = (i + 1 <= stepNum) ? 'var(--color-details)' : '#e6d6bc';
       });
   }
 

@@ -13,7 +13,7 @@ export async function setupMeetEnGreets(element) {
 
   element.innerHTML = `
     <section class="section section-dark" style="min-height: 50vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 2rem;">
-      <img src="/images/b2c_premium.png" alt="Sinterklaas Meet & Greets" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; z-index: 0;" onerror="this.src='/images/winkelcentrum_sint.jpg'">
+      <img src="/images/winkelcentrum_sint.jpg" alt="Sinterklaas Meet &amp; Greets" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: 0;">
       <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to top, rgba(30,0,10,0.9) 0%, rgba(80,0,32,0.4) 100%); z-index: 1;"></div>
       
       <div class="container" style="position: relative; z-index: 2; text-align: center; padding-top: 3rem; padding-bottom: 3rem;">

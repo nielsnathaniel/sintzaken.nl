@@ -31,10 +31,10 @@ export function setupProefpiet(element) {
         </div>
 
         <!-- Foto grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 4rem;">
-          <img src="/images/proefpiet_1.jpg" alt="Proefpiet experiment" style="width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-          <img src="/images/proefpiet_3.jpg" alt="Proefpiet chemie" style="width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-          <img src="/images/proefpiet_4.jpg" alt="Proefpiet glimlach" style="width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 4rem; align-items: stretch;">
+          <img src="/images/proefpiet_1.jpg" alt="Proefpiet experiment" style="width: 100%; height: 240px; object-fit: cover; object-position: top; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+          <img src="/images/proefpiet_3.jpg" alt="Proefpiet chemie" style="width: 100%; height: 240px; object-fit: cover; object-position: top; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+          <img src="/images/proefpiet_4.jpg" alt="Proefpiet glimlach" style="width: 100%; height: 240px; object-fit: cover; object-position: top; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
         </div>
 
         <div style="text-align: center; margin-bottom: 4rem;">
