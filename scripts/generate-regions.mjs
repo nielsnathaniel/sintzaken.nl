@@ -151,7 +151,7 @@ for (const r of REGIONS) {
     .replace(/<link rel="canonical"[\s\S]*?>\s*/g, '')
     .replace(/<meta property="og:[^>]*>\s*/g, '')
     .replace(/<title>[\s\S]*?<\/title>/, headTags)
-    .replace('<div id="bedrijven-section"></div>', `<div id="region-section" data-region="${r.slug}">${regionHtml}</div>`)
+    .replace(/<div id="bedrijven-section">[\s\S]*?<\/div>\s*(?=<div id="social-proof-section">|<div id="home-contact-section">|<script|<\/main>)/, `<div id="region-section" data-region="${r.slug}">${regionHtml}</div>\n      `)
     .replace(/\s*<div id="social-proof-section"><\/div>/, '')
     .replace(/\s*<div class="nav-spacer"><\/div>/, '')
     .replace(/\s*<div style="padding-top: 80px;"><\/div>/, '');
@@ -175,6 +175,7 @@ const staticUrls = [
   { path: '/liedjes-piet.html', priority: '0.7' },
   { path: '/schmink-piet.html', priority: '0.7' },
   { path: '/knutsel-piet.html', priority: '0.7' },
+  { path: '/circus-pieten.html', priority: '0.7' },
   { path: '/over-ons.html', priority: '0.7' },
   { path: '/contact.html', priority: '0.8' },
   { path: '/voorwaarden.html', priority: '0.4' },

@@ -16,7 +16,7 @@ export async function setupBedrijven(element) {
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg);">
         
         <div style="flex: 1; min-width: 300px;">
-          <h2 class="text-gold" style="font-size: 2.5rem;"><span class="cms-editable" data-page="bedrijven" data-key="bf_title">${title}</span></h2>
+          <h1 class="text-gold" style="font-size: 2.5rem;"><span class="cms-editable" data-page="bedrijven" data-key="bf_title">${title}</span></h1>
           <p style="font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--color-background); opacity: 0.9;">
             <span class="cms-editable" data-page="bedrijven" data-key="bf_subtitle">${subtitle}</span>
           </p>
@@ -31,7 +31,7 @@ export async function setupBedrijven(element) {
               <span style="color: var(--color-accent); font-weight: bold;"></span> <span class="cms-editable" data-page="bedrijven" data-key="bf_usp">${usp}</span>
             </li>
           </ul>
-          <a href="#contact" class="btn btn-primary">Bespreek het grote feest</a>
+          <button type="button" class="btn btn-primary" data-open-quote>Bespreek het grote feest</button>
         </div>
         
         <div style="flex: 1; min-width: 300px; position: relative;">
@@ -76,6 +76,18 @@ export async function setupBedrijven(element) {
             </p>
           </div>
 
+        </div>
+      </div>
+
+      <!-- Praktisch & FAQ Bedrijven -->
+      <div class="container" style="margin-top: 4.5rem;">
+        <div style="background: rgba(255,255,255,0.05); padding: 2.25rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.14);">
+          <h3 class="text-gold text-center" style="font-size: 1.8rem; margin-bottom: 1.5rem;">Zo werkt een bedrijfsfeest met Sint Zaken</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+            <div><strong style="color: var(--color-accent); display: block; margin-bottom: 0.35rem;">1. Voorprogramma &amp; ontvangst</strong><p style="font-size: 0.95rem; opacity: 0.9; margin: 0;">Entertainment-pieten zoals Proefpiet, DJ Piet of Schmink Pieten verwelkomen de kinderen en bouwen de spanning op.</p></div>
+            <div><strong style="color: var(--color-accent); display: block; margin-bottom: 0.35rem;">2. Entree van Sinterklaas</strong><p style="font-size: 0.95rem; opacity: 0.9; margin: 0;">Een interactieve podiumshow of persoonlijk bezoek met het Grote Boek, afgestemd op de leeftijd en grootte van uw groep.</p></div>
+            <div><strong style="color: var(--color-accent); display: block; margin-bottom: 0.35rem;">3. Volledig ontzorgd</strong><p style="font-size: 0.95rem; opacity: 0.9; margin: 0;">Uitsluitend roetveegpieten, eigen licht, geluid en decor mogelijk. Alleen een afgeschermde omkleedruimte met drinken op locatie is nodig.</p></div>
+          </div>
         </div>
       </div>
     </section>

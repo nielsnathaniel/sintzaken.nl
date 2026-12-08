@@ -120,8 +120,15 @@ export async function setupShows(element) {
           </div>
         </div>
 
+        <div style="margin-bottom: 4rem;">
+          <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Veelgestelde vragen over onze shows</h2>
+          <details class="faq-item"><summary>Hoe lang duurt de hoofdshow?</summary><p>De Magische Koffer Show is te boeken voor 30, 45 of 60 minuten en kan vooraf worden aangevuld met een voorprogramma zoals De Proefpiet Show.</p></details>
+          <details class="faq-item"><summary>Zorgen jullie zelf voor licht, geluid en decor?</summary><p>Ja, wij kunnen zowel het decor (troon, openhaard, cadeautjes en achtergrond) als geluid met microfoons en verlichting meenemen, zodat u daar geen omkijken naar heeft.</p></details>
+          <details class="faq-item"><summary>Werken jullie met roetveegpieten?</summary><p>Ja, Sint Zaken werkt uitsluitend met verzorgde roetveegpieten in tv-waardige kostuums en volgens een vaste gedragscode.</p></details>
+        </div>
+
         <div style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
-          <a href="/index.html#contact" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">Stel uw show samen</a>
+          <button type="button" class="btn btn-primary" data-open-quote style="font-size: 1.2rem; padding: 1.2rem 3rem;">Stel uw show samen</button>
         </div>
 
       </div>

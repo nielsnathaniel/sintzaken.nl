@@ -58,7 +58,7 @@ export async function setupMeetEnGreets(element) {
         </div>
 
         <div style="text-align: center; margin-bottom: 2rem;">
-          <a href="/index.html#contact" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">Reserveer een Meet & Greet</a>
+          <button type="button" class="btn btn-primary" data-open-quote style="font-size: 1.2rem; padding: 1.2rem 3rem;">Reserveer een Meet &amp; Greet</button>
         </div>
       </div>
     </section>

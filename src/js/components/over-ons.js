@@ -13,11 +13,11 @@ export async function setupOverOns(element) {
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4rem;">
         
         <div style="flex: 1; min-width: 300px;">
-          <h2 class="text-gold" style="font-size: 2.5rem; margin-bottom: 1rem;"><span class="cms-editable" data-page="over-ons" data-key="about_title">${title}</span></h2>
+          <h1 class="text-gold" style="font-size: 2.5rem; margin-bottom: 1rem;"><span class="cms-editable" data-page="over-ons" data-key="about_title">${title}</span></h1>
           <p style="font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; color: var(--color-background);">
             ${text.replace(/\n/g, '<br><br>')}
           </p>
-          <a href="/index.html#contact" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Vraag een Vrijblijvende Offerte Aan</a>
+          <button type="button" class="btn btn-primary" data-open-quote style="font-size: 1.1rem; padding: 1rem 2.5rem;">Vraag een Vrijblijvende Offerte Aan</button>
         </div>
 
         <div style="flex: 1; min-width: 300px;">

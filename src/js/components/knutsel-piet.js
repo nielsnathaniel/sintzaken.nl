@@ -24,7 +24,7 @@ export function setupKnutselPiet(element) {
 
         <div style="text-align: center; margin-bottom: 4rem;">
           
-          <a href="/index.html#contact" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">Deze Piet boeken</a>
+          <button type="button" class="btn btn-primary" data-open-quote style="font-size: 1.2rem; padding: 1.2rem 3rem;">Deze Piet boeken</button>
           <br><br>
           <a href="/shows.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1rem 2rem; margin-top: 1rem;">Terug naar overzicht</a>
         </div>

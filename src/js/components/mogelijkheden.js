@@ -21,7 +21,7 @@ export function setupMogelijkheden(element) {
             <div style="flex: 1; min-width: 300px;">
               <h3 class="text-red" style="font-size: 2.2rem; margin-bottom: 1rem;">1. Sinterklaas Shows</h3>
               <p style="font-size: 1.15rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 1.5rem;">
-                Volledige theathershows en podiumproducties die het dak eraf blazen. Van het spannende voorprogramma tot aan De Magische Koffer-show. Perfect getimed, boordevol energie en met een ongekend hoog interactiegehalte. Ideaal voor grote zalen en evenementen waar het publiek vermaakt moet worden vanaf het podium.
+                Volledige theatershows en podiumproducties die het dak eraf blazen. Van het spannende voorprogramma tot aan De Magische Koffer-show. Perfect getimed, boordevol energie en met een ongekend hoog interactiegehalte. Ideaal voor grote zalen en evenementen waar het publiek vermaakt moet worden vanaf het podium.
               </p>
               <a href="/shows.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Alles over onze Shows</a>
             </div>

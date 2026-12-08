@@ -29,15 +29,13 @@ export function setupCircusPieten(element) {
               <li style="margin-bottom: 0.8rem; display: flex; align-items: center;"><span style="color: var(--color-red); margin-right: 10px; font-weight: bold;">✓</span> Inzetbaar voor intochten, kade-entertainment en winkelcentra</li>
             </ul>
           </div>
-          <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
-            <div style="background: rgba(0,0,0,0.03); width: 100%; height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(0,0,0,0.1);">
-              <span style="color: var(--color-text-light); font-style: italic;">Ruimte voor Circus Pieten foto</span>
-            </div>
+          <div style="flex: 1;">
+            <img src="/images/winkelcentrum_sint.jpg" alt="Circus Pieten bij een Sinterklaas evenement" style="width: 100%; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); display: block;">
           </div>
         </div>
 
         <div style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
-          <a href="/index.html#contact" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">Boek de Circus Pieten</a>
+          <button type="button" class="btn btn-primary" data-open-quote style="font-size: 1.2rem; padding: 1.2rem 3rem;">Boek de Circus Pieten</button>
           <a href="/shows.html" class="btn btn-outline" style="font-size: 1.2rem; padding: 1.2rem 3rem; margin-left: 1rem;">Terug naar Shows</a>
         </div>
 

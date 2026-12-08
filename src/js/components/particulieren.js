@@ -43,7 +43,7 @@ export async function setupParticulieren(element) {
 
             <form id="contact-form" action="/contact.php" method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
               
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="contact-grid">
                 <div class="form-group">
                   <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--color-navy);">Naam Ouder/Verzorger *</label>
                   <input type="text" id="name" name="name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-body);">
@@ -79,9 +79,10 @@ export async function setupParticulieren(element) {
                 <textarea id="message" name="message" rows="4" style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-body); resize: vertical;" placeholder="Bijv. 3 of 4 december, evt. bijzonderheden over de locatie of de kinderen..."></textarea>
               </div>
               
-              <button type="submit" class="btn btn-primary" style="align-self: center; font-size: 1.1rem; padding: 1rem 3rem; margin-top: 1rem; width: 100%;">
+              <button type="submit" id="part-submit-btn" class="btn btn-primary" style="align-self: center; font-size: 1.1rem; padding: 1rem 3rem; margin-top: 1rem; width: 100%;">
                 Vraag Tijdslot Aan
               </button>
+              <div id="part-form-status" style="display: none; padding: 1rem; border-radius: 4px; text-align: center;"></div>
               
             </form>
           </div>
@@ -89,4 +90,62 @@ export async function setupParticulieren(element) {
       </div>
     </section>
   `;
+
+  const form = element.querySelector('#contact-form');
+  const statusEl = element.querySelector('#part-form-status');
+  const submitBtn = element.querySelector('#part-submit-btn');
+  if (!form) return;
+
+  const showStatus = (ok, html) => {
+    statusEl.style.display = 'block';
+    statusEl.style.backgroundColor = ok ? '#dcfce7' : '#f8d7da';
+    statusEl.style.color = ok ? '#166534' : '#721c24';
+    statusEl.innerHTML = html;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(form).entries());
+    if (!fd.name?.trim() || !/^\S+@\S+\.\S+$/.test((fd.email || '').trim())) {
+      showStatus(false, 'Vul minimaal uw naam en een geldig e-mailadres in.');
+      return;
+    }
+
+    const compiled = [
+      'Aanvraag Particulier Huisbezoek (30 min):',
+      '',
+      `Adres: ${fd.address || 'Niet ingevuld'}`,
+      `Aantal kinderen: ${fd.kids || 'Niet ingevuld'}`,
+      '',
+      `Voorkeursdatum & bijzonderheden: ${fd.message || '-'}`
+    ].join('\n');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Verzenden...';
+    try {
+      const res = await fetch('/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.name,
+          email: fd.email,
+          phone: fd.phone,
+          subject: fd.subject || 'Aanvraag Premium Huisbezoek',
+          message: compiled
+        })
+      });
+      const result = await res.json();
+      if (result.status === 'success') {
+        showStatus(true, '<strong>Aanvraag ontvangen! 🎁</strong><br>Wij controleren de beschikbaarheid en nemen per mail contact met u op.');
+        form.reset();
+      } else {
+        showStatus(false, result.message || 'Er ging iets mis. Probeer het later opnieuw.');
+      }
+    } catch (err) {
+      showStatus(false, 'Er ging iets mis met het verzenden. Bel ons gerust via 085-8881101 of mail sint@sintzaken.nl.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Vraag Tijdslot Aan';
+    }
+  });
 }
